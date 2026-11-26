@@ -1,0 +1,1923 @@
+
+/* ==========================================
+  ENTRELINHAS — LIVRARIA WEB
+  Identidade visual: Dark Chic Editorial
+========================================== */
+
+
+/* 01. FONTES E VARIÁVEIS */
+
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Lato:wght@300;400;700&display=swap');
+
+
+:root {
+   --preto: #100D0E;
+   --carvao: #1A1517;
+   --carvao-claro: #241C1F;
+   --vinho: #54232E;
+   --vinho-claro: #783B49;
+   --marfim: #F0E8DF;
+   --texto-suave: #B8AAA8;
+   --dourado: #B69A72;
+   --borda: rgba(240, 232, 223, 0.12);
+
+
+   --fonte-titulo: 'Cormorant Garamond', Georgia, serif;
+   --fonte-texto: 'Lato', Arial, sans-serif;
+
+
+   --largura-maxima: 1320px;
+   --transicao: 0.3s ease;
+}
+
+
+
+
+/* 02. RESET E CONFIGURAÇÕES GERAIS */
+
+
+* {
+   margin: 0;
+   padding: 0;
+   box-sizing: border-box;
+}
+
+
+html {
+   scroll-behavior: smooth;
+   scroll-padding-top: 30px;
+}
+
+
+body {
+   background-color: var(--preto);
+   color: var(--marfim);
+   font-family: var(--fonte-texto);
+   font-size: 15px;
+   line-height: 1.7;
+   overflow-wrap: break-word;
+}
+
+
+img {
+   display: block;
+   max-width: 100%;
+}
+
+
+a {
+   color: inherit;
+   text-decoration: none;
+}
+
+
+button,
+input,
+select,
+textarea {
+   font: inherit;
+}
+
+
+button {
+   cursor: pointer;
+}
+
+
+button:disabled {
+   cursor: not-allowed;
+   opacity: 0.4;
+}
+
+
+:focus-visible {
+   outline: 2px solid var(--dourado);
+   outline-offset: 4px;
+}
+
+
+::selection {
+   background: var(--vinho-claro);
+   color: var(--marfim);
+}
+
+
+.visualmente-oculto {
+   position: absolute;
+   width: 1px;
+   height: 1px;
+   padding: 0;
+   margin: -1px;
+   overflow: hidden;
+   clip: rect(0, 0, 0, 0);
+   white-space: nowrap;
+   border: 0;
+}
+
+
+
+
+/* 03. ELEMENTOS REUTILIZÁVEIS */
+
+
+.secao {
+   width: min(var(--largura-maxima), calc(100% - 64px));
+   margin-inline: auto;
+   padding-block: 100px;
+}
+
+
+.sobretitulo {
+   color: var(--dourado);
+   font-size: 10px;
+   font-weight: 700;
+   letter-spacing: 3px;
+   line-height: 1.8;
+   text-transform: uppercase;
+   margin-bottom: 14px;
+}
+
+
+h1,
+h2,
+h3 {
+   font-family: var(--fonte-titulo);
+   font-weight: 500;
+   line-height: 1.12;
+}
+
+
+h1 {
+   font-size: clamp(42px, 5.4vw, 78px);
+}
+
+
+h2 {
+   font-size: clamp(32px, 3.5vw, 48px);
+}
+
+
+h3 {
+   font-size: 27px;
+}
+
+
+p {
+   color: var(--texto-suave);
+}
+
+
+.cabecalho-secao {
+   display: flex;
+   justify-content: space-between;
+   align-items: end;
+   gap: 32px;
+   margin-bottom: 42px;
+}
+
+
+.cabecalho-secao h2 {
+   max-width: 750px;
+   margin-bottom: 12px;
+}
+
+
+.cabecalho-secao p:not(.sobretitulo) {
+   max-width: 620px;
+}
+
+
+.link-texto {
+   display: inline-block;
+   color: var(--dourado);
+   font-size: 13px;
+   font-weight: 700;
+   transition: color var(--transicao);
+}
+
+
+.link-texto:hover {
+   color: var(--marfim);
+}
+
+
+.botao-principal,
+.botao-secundario {
+   display: inline-flex;
+   justify-content: center;
+   align-items: center;
+   min-height: 48px;
+   padding: 13px 24px;
+   font-size: 11px;
+   font-weight: 700;
+   letter-spacing: 1.2px;
+   text-transform: uppercase;
+   transition: all var(--transicao);
+}
+
+
+.botao-principal {
+   background: var(--vinho);
+   color: var(--marfim);
+   border: 1px solid var(--vinho);
+}
+
+
+.botao-principal:hover {
+   background: var(--vinho-claro);
+   border-color: var(--vinho-claro);
+   transform: translateY(-2px);
+}
+
+
+.botao-secundario {
+   border: 1px solid var(--borda);
+   color: var(--marfim);
+   background: rgba(16, 13, 14, 0.6);
+   backdrop-filter: blur(4px);
+}
+
+
+.botao-secundario:hover {
+   border-color: var(--dourado);
+   color: var(--dourado);
+}
+
+
+
+
+/* 04. CABEÇALHO PRINCIPAL */
+
+
+.cabecalho {
+   position: relative;
+   z-index: 10;
+   background: var(--preto);
+   border-bottom: 1px solid var(--borda);
+}
+
+
+.cabecalho-superior {
+   width: min(var(--largura-maxima), calc(100% - 64px));
+   min-height: 108px;
+   margin-inline: auto;
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 30px;
+}
+
+
+.logo {
+   display: inline-flex;
+   flex-direction: column;
+   align-items: flex-start;
+   flex-shrink: 0;
+   line-height: 1.2;
+}
+
+
+.logo-nome {
+   font-family: var(--fonte-titulo);
+   font-size: 34px;
+   font-weight: 600;
+   letter-spacing: 4px;
+}
+
+
+.logo-descricao {
+   color: var(--dourado);
+   font-size: 8px;
+   letter-spacing: 2px;
+   margin-top: 5px;
+}
+
+
+.menu-principal,
+.acoes-usuario {
+   display: flex;
+   align-items: center;
+   gap: 23px;
+}
+
+
+.link-menu,
+.link-conta,
+.link-carrinho {
+   font-size: 12px;
+   transition: color var(--transicao);
+}
+
+
+.link-menu:hover,
+.link-conta:hover,
+.link-carrinho:hover {
+   color: var(--dourado);
+}
+
+
+.acoes-usuario {
+   gap: 17px;
+   flex-shrink: 0;
+}
+
+
+.link-carrinho {
+   display: flex;
+   align-items: center;
+   gap: 8px;
+}
+
+
+.quantidade-carrinho {
+   display: grid;
+   place-items: center;
+   min-width: 23px;
+   height: 23px;
+   padding-inline: 5px;
+   border-radius: 50%;
+   background: var(--vinho);
+   color: var(--marfim);
+   font-size: 11px;
+}
+
+
+.cabecalho-inferior {
+   min-height: 62px;
+   padding: 12px max(32px, calc((100% - var(--largura-maxima)) / 2));
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   gap: 24px;
+   background: var(--carvao);
+   border-top: 1px solid var(--borda);
+}
+
+
+.form-busca {
+   width: min(390px, 100%);
+   display: flex;
+   border-bottom: 1px solid rgba(240, 232, 223, 0.3);
+}
+
+
+.form-busca input {
+   width: 100%;
+   min-width: 0;
+   background: transparent;
+   border: 0;
+   color: var(--marfim);
+   padding: 9px 0;
+   outline: none;
+}
+
+
+.form-busca input::placeholder {
+   color: #9D9190;
+}
+
+
+.form-busca button {
+   background: transparent;
+   border: 0;
+   color: var(--dourado);
+   padding-inline: 10px;
+   font-size: 11px;
+   font-weight: 700;
+}
+
+
+.menu-secundario {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 25px;
+}
+
+
+.menu-secundario a {
+   color: var(--texto-suave);
+   font-size: 11px;
+   transition: color var(--transicao);
+}
+
+
+.menu-secundario a:hover {
+   color: var(--marfim);
+}
+
+
+
+
+/* 05. BANNER PRINCIPAL (CONFIGURADO PARA LARGURA TOTAL / FULL WIDTH) */
+
+
+.banner-principal {
+   position: relative;
+   width: 100%;
+   max-width: 100%;
+   margin: 0;
+   padding: 0;
+   overflow: hidden;
+   background: var(--preto);
+}
+
+
+.banner-conteudo {
+   position: relative;
+   width: 100%;
+   max-width: 100%;
+   margin: 0;
+   padding: 0;
+}
+
+
+.banner-arte {
+   width: 100%;
+   margin: 0;
+   padding: 0;
+}
+
+
+.banner-arte img {
+   width: 100%;
+   height: auto;
+   display: block;
+   object-fit: cover;
+}
+
+
+.banner-acoes {
+   position: absolute;
+   bottom: 40px;
+   left: 50%;
+   transform: translateX(-50%);
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   gap: 16px;
+   z-index: 2;
+   width: 90%;
+   max-width: 500px;
+}
+
+
+
+
+/* 06. BENEFÍCIOS */
+
+
+.beneficios {
+   display: grid;
+   grid-template-columns: repeat(3, 1fr);
+   background: var(--carvao);
+   border-block: 1px solid var(--borda);
+}
+
+
+.beneficio {
+   padding: 35px 30px;
+   text-align: center;
+}
+
+
+.beneficio + .beneficio {
+   border-left: 1px solid var(--borda);
+}
+
+
+.beneficio h2 {
+   font-size: 24px;
+   margin-bottom: 8px;
+}
+
+
+.beneficio p {
+   font-size: 12px;
+}
+
+
+
+
+/* 07. CATEGORIAS LITERÁRIAS */
+
+
+.grade-categorias {
+   display: grid;
+   grid-template-columns: repeat(3, minmax(0, 1fr));
+   gap: 18px;
+}
+
+
+.card-categoria {
+   position: relative;
+   min-height: 260px;
+   overflow: hidden;
+   isolation: isolate;
+   background: var(--carvao);
+}
+
+
+.card-categoria::after {
+   content: '';
+   position: absolute;
+   inset: 0;
+   z-index: 0;
+   background: linear-gradient(
+       0deg,
+       rgba(16, 13, 14, 0.95),
+       rgba(16, 13, 14, 0.02) 85%
+   );
+}
+
+
+.card-categoria img {
+   position: absolute;
+   inset: 0;
+   width: 100%;
+   height: 100%;
+   object-fit: cover;
+   transition: transform 0.6s ease;
+}
+
+
+.card-categoria:hover img {
+   transform: scale(1.06);
+}
+
+
+.categoria-conteudo {
+   position: absolute;
+   z-index: 1;
+   left: 25px;
+   right: 20px;
+   bottom: 23px;
+}
+
+
+.categoria-conteudo h3 {
+   font-size: 32px;
+   margin-bottom: 5px;
+}
+
+
+.categoria-conteudo span {
+   color: var(--dourado);
+   font-size: 11px;
+}
+
+
+
+
+/* 08. DESTAQUES EDITORIAIS */
+
+
+.secao-destaques {
+   width: 100%;
+   max-width: none;
+   padding-inline: max(32px, calc((100% - var(--largura-maxima)) / 2));
+   background: var(--carvao);
+}
+
+
+.grade-destaques {
+   display: grid;
+   grid-template-columns: 1.4fr 1fr 1fr;
+   gap: 20px;
+}
+
+
+.card-destaque {
+   min-width: 0;
+   background: var(--preto);
+   border: 1px solid var(--borda);
+   overflow: hidden;
+}
+
+
+.card-destaque > img {
+   width: 100%;
+   height: 240px;
+   object-fit: cover;
+}
+
+
+.destaque-principal > img {
+   height: 300px;
+}
+
+
+.conteudo-destaque {
+   padding: 25px;
+}
+
+
+.conteudo-destaque h3 {
+   margin-bottom: 13px;
+}
+
+
+.conteudo-destaque > p:not(.sobretitulo) {
+   margin-bottom: 20px;
+   font-size: 13px;
+}
+
+
+.conteudo-destaque .link-texto {
+   margin-top: 6px;
+}
+
+
+
+
+/* 09. CATÁLOGO DE LIVROS */
+
+
+.total-resultados {
+   color: var(--dourado);
+   font-size: 12px;
+   white-space: nowrap;
+}
+
+
+.controles-catalogo {
+   display: flex;
+   justify-content: space-between;
+   align-items: end;
+   gap: 24px;
+   padding: 22px;
+   margin-bottom: 30px;
+   background: var(--carvao);
+   border: 1px solid var(--borda);
+}
+
+
+.filtros-catalogo {
+   display: flex;
+   align-items: end;
+   flex-wrap: wrap;
+   gap: 18px;
+}
+
+
+.campo-filtro,
+.campo-ordenacao {
+   display: flex;
+   flex-direction: column;
+   gap: 7px;
+}
+
+
+.campo-filtro label,
+.campo-ordenacao label,
+.campo-formulario label,
+.form-newsletter label {
+   color: var(--texto-suave);
+   font-size: 11px;
+}
+
+
+.campo-filtro select,
+.campo-ordenacao select,
+.campo-formulario select {
+   min-height: 42px;
+   min-width: 180px;
+   padding: 9px 32px 9px 12px;
+   background: var(--preto);
+   color: var(--marfim);
+   border: 1px solid var(--borda);
+   border-radius: 0;
+}
+
+
+.botao-limpar-filtros {
+   min-height: 42px;
+   padding: 10px 14px;
+   background: transparent;
+   border: 1px solid var(--borda);
+   color: var(--texto-suave);
+   font-size: 11px;
+   transition: var(--transicao);
+}
+
+
+.botao-limpar-filtros:hover {
+   border-color: var(--dourado);
+   color: var(--marfim);
+}
+
+
+.grade-livros {
+   display: grid;
+   grid-template-columns: repeat(4, minmax(0, 1fr));
+   gap: 28px 20px;
+}
+
+
+.card-livro {
+   min-width: 0;
+   display: flex;
+   flex-direction: column;
+   background: var(--carvao);
+   border: 1px solid var(--borda);
+   transition: all var(--transicao);
+}
+
+
+.card-livro:hover {
+   transform: translateY(-5px);
+   border-color: rgba(182, 154, 114, 0.5);
+   box-shadow: 0 14px 30px rgba(0, 0, 0, 0.16);
+}
+
+
+.link-detalhes-livro {
+   display: block;
+}
+
+
+.imagem-livro {
+   position: relative;
+   overflow: hidden;
+   background: #282023;
+   aspect-ratio: 3 / 4;
+}
+
+
+.imagem-livro img {
+   width: 100%;
+   height: 100%;
+   object-fit: cover;
+   transition: transform 0.5s ease;
+}
+
+
+.card-livro:hover .imagem-livro img {
+   transform: scale(1.035);
+}
+
+
+.selo-livro {
+   position: absolute;
+   z-index: 1;
+   top: 12px;
+   left: 12px;
+   padding: 5px 9px;
+   background: var(--vinho);
+   color: var(--marfim);
+   font-size: 9px;
+   letter-spacing: 1px;
+   text-transform: uppercase;
+}
+
+
+.informacoes-livro {
+   padding: 19px 17px 12px;
+}
+
+
+.categoria-livro {
+   display: block;
+   margin-bottom: 7px;
+   color: var(--dourado);
+   font-size: 10px;
+   letter-spacing: 1px;
+   text-transform: uppercase;
+}
+
+
+.informacoes-livro h3 {
+   margin-bottom: 10px;
+   font-size: 25px;
+}
+
+
+.descricao-livro {
+   font-size: 12px;
+   line-height: 1.6;
+}
+
+
+.compra-livro {
+   margin-top: auto;
+   padding: 10px 17px 18px;
+}
+
+
+.preco-livro {
+   color: var(--marfim);
+   font-size: 19px;
+   font-weight: 700;
+   margin-bottom: 12px;
+}
+
+
+.botao-carrinho {
+   width: 100%;
+   min-height: 42px;
+   padding: 10px 8px;
+   background: transparent;
+   color: var(--marfim);
+   border: 1px solid var(--vinho-claro);
+   font-size: 10px;
+   font-weight: 700;
+   transition: var(--transicao);
+}
+
+
+.botao-carrinho:hover {
+   background: var(--vinho);
+   border-color: var(--vinho);
+}
+
+
+.paginacao {
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   gap: 9px;
+   margin-top: 50px;
+}
+
+
+.paginacao a,
+.paginacao button {
+   display: grid;
+   place-items: center;
+   width: 39px;
+   height: 39px;
+   background: transparent;
+   color: var(--texto-suave);
+   border: 1px solid var(--borda);
+   font-size: 12px;
+}
+
+
+.paginacao .pagina-atual,
+.paginacao a:hover,
+.paginacao button:hover:not(:disabled) {
+   background: var(--vinho);
+   color: var(--marfim);
+   border-color: var(--vinho);
+}
+
+
+
+
+/* 10. NOVIDADES */
+
+
+.secao-novidades {
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+   align-items: center;
+   gap: 60px;
+   background: var(--carvao);
+}
+
+
+.novidades-conteudo h2 {
+   margin-bottom: 20px;
+}
+
+
+.novidades-conteudo > p:not(.sobretitulo) {
+   margin-bottom: 25px;
+   max-width: 480px;
+}
+
+
+.imagem-novidades {
+   width: 100%;
+   min-height: 350px;
+   max-height: 470px;
+   object-fit: cover;
+}
+
+
+
+
+/* 11. MAIS PROCURADOS */
+
+
+.lista-mais-vendidos {
+   display: grid;
+   grid-template-columns: repeat(3, minmax(0, 1fr));
+   gap: 20px;
+}
+
+
+.item-mais-vendido {
+   display: flex;
+   align-items: center;
+   gap: 18px;
+   min-width: 0;
+   padding: 20px;
+   background: var(--carvao);
+   border: 1px solid var(--borda);
+}
+
+
+.posicao-livro {
+   color: var(--dourado);
+   font-family: var(--fonte-titulo);
+   font-size: 28px;
+}
+
+
+.item-mais-vendido img {
+   width: 82px;
+   height: 112px;
+   object-fit: cover;
+   flex-shrink: 0;
+}
+
+
+.dados-mais-vendido {
+   min-width: 0;
+}
+
+
+.dados-mais-vendido > span {
+   color: var(--dourado);
+   font-size: 10px;
+}
+
+
+.dados-mais-vendido h3 {
+   margin-block: 5px 10px;
+   font-size: 23px;
+}
+
+
+.dados-mais-vendido a {
+   color: var(--texto-suave);
+   font-size: 11px;
+}
+
+
+.dados-mais-vendido a:hover {
+   color: var(--dourado);
+}
+
+
+
+
+/* 12. SOBRE A ENTRELINHAS */
+
+
+.secao-sobre {
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+   align-items: center;
+   gap: 75px;
+}
+
+
+.sobre-imagem img {
+   width: 100%;
+   min-height: 390px;
+   max-height: 560px;
+   object-fit: cover;
+}
+
+
+.sobre-conteudo h2 {
+   margin-bottom: 22px;
+}
+
+
+.sobre-conteudo p:not(.sobretitulo) {
+   margin-bottom: 17px;
+}
+
+
+.sobre-conteudo .link-texto {
+   margin-top: 12px;
+}
+
+
+
+
+/* 13. NOSSA HISTÓRIA */
+
+
+.secao-historia {
+   max-width: 900px;
+   text-align: center;
+   border-top: 1px solid var(--borda);
+}
+
+
+.secao-historia h2 {
+   margin-bottom: 22px;
+}
+
+
+.secao-historia > p:last-child {
+   max-width: 680px;
+   margin-inline: auto;
+}
+
+
+
+
+/* 14. NEWSLETTER */
+
+
+.secao-newsletter {
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+   align-items: center;
+   gap: 60px;
+   background: var(--vinho);
+}
+
+
+.secao-newsletter .sobretitulo {
+   color: #E3C6B0;
+}
+
+
+.newsletter-texto h2 {
+   margin-bottom: 15px;
+}
+
+
+.newsletter-texto p:last-child {
+   color: #E0CFCB;
+}
+
+
+.form-newsletter label {
+   display: block;
+   color: var(--marfim);
+   margin-bottom: 10px;
+}
+
+
+.campo-email {
+   display: flex;
+   border-bottom: 1px solid rgba(240, 232, 223, 0.55);
+}
+
+
+.campo-email input {
+   width: 100%;
+   min-width: 0;
+   padding: 14px 0;
+   color: var(--marfim);
+   background: transparent;
+   border: 0;
+   outline: none;
+}
+
+
+.campo-email input::placeholder {
+   color: #D1BDBA;
+}
+
+
+.campo-email button {
+   flex-shrink: 0;
+   padding: 10px 14px;
+   background: var(--marfim);
+   color: var(--preto);
+   border: 0;
+   font-size: 10px;
+   font-weight: 700;
+   transition: background var(--transicao);
+}
+
+
+.campo-email button:hover {
+   background: #D9C8B8;
+}
+
+
+.texto-privacidade {
+   margin-top: 14px;
+   color: #D1BDBA;
+   font-size: 10px;
+}
+
+
+
+
+/* 15. PERGUNTAS FREQUENTES */
+
+
+.lista-faq {
+   border-top: 1px solid var(--borda);
+}
+
+
+.item-faq {
+   border-bottom: 1px solid var(--borda);
+}
+
+
+.item-faq summary {
+   position: relative;
+   padding: 23px 40px 23px 0;
+   color: var(--marfim);
+   font-family: var(--fonte-titulo);
+   font-size: 23px;
+   cursor: pointer;
+   list-style: none;
+}
+
+
+.item-faq summary::-webkit-details-marker {
+   display: none;
+}
+
+
+.item-faq summary::after {
+   content: '+';
+   position: absolute;
+   right: 5px;
+   top: 50%;
+   transform: translateY(-50%);
+   color: var(--dourado);
+   font-family: var(--fonte-texto);
+   font-size: 22px;
+}
+
+
+.item-faq[open] summary::after {
+   content: '−';
+}
+
+
+.item-faq p {
+   max-width: 800px;
+   padding: 0 35px 25px 0;
+   font-size: 13px;
+}
+
+
+
+
+/* 16. ÁREA DA CONTA */
+
+
+.secao-conta {
+   background: var(--carvao);
+   text-align: center;
+}
+
+
+.conta-conteudo {
+   max-width: 750px;
+   margin-inline: auto;
+}
+
+
+.conta-conteudo h2 {
+   margin-bottom: 20px;
+}
+
+
+.conta-conteudo p:not(.sobretitulo) {
+   margin-bottom: 25px;
+}
+
+
+
+
+/* 17. CARRINHO DE COMPRAS */
+
+
+.conteudo-carrinho {
+   display: grid;
+   grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr);
+   gap: 30px;
+   align-items: start;
+}
+
+
+.itens-carrinho {
+   min-height: 180px;
+   padding: 28px;
+   background: var(--carvao);
+   border: 1px solid var(--borda);
+}
+
+
+.carrinho-vazio {
+   padding-block: 40px;
+   text-align: center;
+}
+
+
+.resumo-carrinho {
+   padding: 28px;
+   background: var(--carvao);
+   border: 1px solid var(--borda);
+}
+
+
+.resumo-carrinho h3 {
+   margin-bottom: 25px;
+   font-size: 29px;
+}
+
+
+.linha-resumo {
+   display: flex;
+   justify-content: space-between;
+   gap: 15px;
+   padding-block: 13px;
+   border-bottom: 1px solid var(--borda);
+   font-size: 12px;
+}
+
+
+.linha-resumo span:last-child {
+   color: var(--marfim);
+}
+
+
+.linha-resumo.total {
+   padding-block: 20px;
+   border-bottom: 0;
+   font-size: 15px;
+   font-weight: 700;
+}
+
+
+.botao-finalizar {
+   width: 100%;
+   min-height: 48px;
+   padding: 12px;
+   background: var(--vinho);
+   color: var(--marfim);
+   border: 1px solid var(--vinho);
+   font-size: 11px;
+   font-weight: 700;
+   transition: var(--transicao);
+}
+
+
+.botao-finalizar:hover {
+   background: var(--vinho-claro);
+}
+
+
+.link-continuar-comprando {
+   display: block;
+   margin-top: 18px;
+   color: var(--dourado);
+   font-size: 11px;
+   text-align: center;
+}
+
+
+
+
+/* 18. FORMULÁRIO DE CONTATO */
+
+
+.secao-contato {
+   display: grid;
+   grid-template-columns: 0.8fr 1.2fr;
+   align-items: start;
+   gap: 70px;
+}
+
+
+.contato-conteudo h2 {
+   margin-bottom: 20px;
+}
+
+
+.form-contato {
+   display: grid;
+   gap: 20px;
+   padding: 30px;
+   background: var(--carvao);
+   border: 1px solid var(--borda);
+}
+
+
+.campo-formulario {
+   display: flex;
+   flex-direction: column;
+   gap: 8px;
+}
+
+
+.campo-formulario input,
+.campo-formulario select,
+.campo-formulario textarea {
+   width: 100%;
+   min-width: 0;
+   padding: 12px 14px;
+   background: var(--preto);
+   color: var(--marfim);
+   border: 1px solid var(--borda);
+   border-radius: 0;
+}
+
+
+.campo-formulario input,
+.campo-formulario select {
+   min-height: 45px;
+}
+
+
+.campo-formulario textarea {
+   resize: vertical;
+   min-height: 120px;
+}
+
+
+.campo-formulario input::placeholder,
+.campo-formulario textarea::placeholder {
+   color: #8D8080;
+}
+
+
+.campo-formulario input:focus,
+.campo-formulario select:focus,
+.campo-formulario textarea:focus {
+   border-color: var(--dourado);
+   outline: none;
+}
+
+
+.form-contato .botao-principal {
+   justify-self: start;
+}
+
+
+
+
+/* 19. RODAPÉ */
+
+
+.rodape {
+   padding: 70px max(32px, calc((100% - var(--largura-maxima)) / 2)) 25px;
+   background: #0B090A;
+   border-top: 1px solid var(--borda);
+}
+
+
+.rodape-principal {
+   display: grid;
+   grid-template-columns: 1.7fr repeat(3, 1fr);
+   gap: 45px;
+   padding-bottom: 55px;
+}
+
+
+.rodape-marca > p {
+   max-width: 270px;
+   margin-top: 20px;
+   font-size: 12px;
+}
+
+
+.rodape-coluna {
+   display: flex;
+   flex-direction: column;
+   align-items: flex-start;
+   gap: 12px;
+}
+
+
+.rodape-coluna h2 {
+   margin-bottom: 10px;
+   font-family: var(--fonte-texto);
+   font-size: 12px;
+   font-weight: 700;
+}
+
+
+.rodape-coluna a {
+   color: var(--texto-suave);
+   font-size: 11px;
+   transition: color var(--transicao);
+}
+
+
+.rodape-coluna a:hover {
+   color: var(--dourado);
+}
+
+
+.rodape-inferior {
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   gap: 20px;
+   padding-top: 24px;
+   border-top: 1px solid var(--borda);
+}
+
+
+.rodape-inferior p,
+.rodape-inferior a {
+   font-size: 10px;
+}
+
+
+.rodape-inferior nav {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 22px;
+}
+
+
+.rodape-inferior a {
+   color: var(--texto-suave);
+}
+
+
+.rodape-inferior a:hover {
+   color: var(--dourado);
+}
+
+
+
+
+/* 20. POLÍTICAS E TERMOS */
+
+
+.secao-politicas,
+.secao-termos {
+   padding-block: 45px;
+   border-top: 1px solid var(--borda);
+}
+
+
+.secao-politicas h2,
+.secao-termos h2 {
+   font-size: 30px;
+   margin-bottom: 15px;
+}
+
+
+.secao-politicas p,
+.secao-termos p {
+   max-width: 850px;
+   font-size: 13px;
+}
+
+
+
+
+/* 21. RESPONSIVIDADE — TABLETS */
+
+
+@media (max-width: 1100px) {
+   .cabecalho-superior {
+       flex-wrap: wrap;
+       padding-block: 22px;
+       gap: 20px;
+   }
+
+
+   .menu-principal {
+       order: 3;
+       width: 100%;
+       justify-content: center;
+       flex-wrap: wrap;
+       gap: 25px;
+   }
+
+
+   .acoes-usuario {
+       margin-left: auto;
+   }
+
+
+   .cabecalho-inferior {
+       flex-wrap: wrap;
+   }
+
+
+   .grade-livros {
+       grid-template-columns: repeat(3, minmax(0, 1fr));
+   }
+
+
+   .grade-categorias {
+       grid-template-columns: repeat(2, minmax(0, 1fr));
+   }
+
+
+   .grade-destaques {
+       grid-template-columns: repeat(2, minmax(0, 1fr));
+   }
+
+
+   .destaque-principal {
+       grid-column: 1 / -1;
+   }
+
+
+   .lista-mais-vendidos {
+       grid-template-columns: 1fr;
+   }
+
+
+   .rodape-principal {
+       grid-template-columns: repeat(2, minmax(0, 1fr));
+   }
+
+
+   .controles-catalogo {
+       align-items: start;
+       flex-direction: column;
+   }
+}
+
+
+
+
+/* 22. RESPONSIVIDADE — CELULARES */
+
+
+@media (max-width: 700px) {
+   html {
+       scroll-padding-top: 15px;
+   }
+
+
+   .secao {
+       width: calc(100% - 36px);
+       padding-block: 65px;
+   }
+
+
+   .cabecalho-superior {
+       width: calc(100% - 36px);
+       justify-content: space-between;
+       gap: 15px;
+   }
+
+
+   .logo-nome {
+       font-size: 28px;
+       letter-spacing: 3px;
+   }
+
+
+   .logo-descricao {
+       font-size: 7px;
+       letter-spacing: 1.5px;
+   }
+
+
+   .menu-principal {
+       justify-content: flex-start;
+       gap: 18px;
+       overflow-x: auto;
+       padding: 5px 0 10px;
+   }
+
+
+   .link-menu {
+       flex-shrink: 0;
+       font-size: 11px;
+   }
+
+
+   .acoes-usuario {
+       gap: 12px;
+   }
+
+
+   .link-conta {
+       font-size: 11px;
+   }
+
+
+   .link-carrinho {
+       font-size: 11px;
+   }
+
+
+   .cabecalho-inferior {
+       padding: 15px 18px;
+       align-items: stretch;
+   }
+
+
+   .form-busca {
+       width: 100%;
+   }
+
+
+   .menu-secundario {
+       gap: 12px 18px;
+   }
+
+
+   .menu-secundario a {
+       font-size: 10px;
+   }
+
+
+   .banner-acoes {
+       bottom: 20px;
+       gap: 10px;
+       flex-direction: column;
+   }
+
+
+   .beneficios {
+       grid-template-columns: 1fr;
+   }
+
+
+   .beneficio {
+       padding: 25px 18px;
+   }
+
+
+   .beneficio + .beneficio {
+       border-left: 0;
+       border-top: 1px solid var(--borda);
+   }
+
+
+   .cabecalho-secao {
+       align-items: flex-start;
+       flex-direction: column;
+       gap: 15px;
+       margin-bottom: 28px;
+   }
+
+
+   .grade-categorias {
+       grid-template-columns: 1fr;
+       gap: 14px;
+   }
+
+
+   .card-categoria {
+       min-height: 240px;
+   }
+
+
+   .secao-destaques {
+       padding-inline: 18px;
+   }
+
+
+   .grade-destaques {
+       grid-template-columns: 1fr;
+   }
+
+
+   .destaque-principal {
+       grid-column: auto;
+   }
+
+
+   .card-destaque > img,
+   .destaque-principal > img {
+       height: 240px;
+   }
+
+
+   .controles-catalogo {
+       padding: 16px;
+   }
+
+
+   .filtros-catalogo {
+       width: 100%;
+       align-items: stretch;
+       flex-direction: column;
+   }
+
+
+   .campo-filtro select,
+   .campo-ordenacao select {
+       width: 100%;
+       min-width: 0;
+   }
+
+
+   .campo-filtro,
+   .campo-ordenacao {
+       width: 100%;
+   }
+
+
+   .grade-livros {
+       grid-template-columns: repeat(2, minmax(0, 1fr));
+       gap: 15px 12px;
+   }
+
+
+   .informacoes-livro {
+       padding: 13px 11px 8px;
+   }
+
+
+   .informacoes-livro h3 {
+       font-size: 22px;
+   }
+
+
+   .descricao-livro {
+       font-size: 11px;
+   }
+
+
+   .compra-livro {
+       padding: 8px 11px 13px;
+   }
+
+
+   .preco-livro {
+       font-size: 16px;
+   }
+
+
+   .botao-carrinho {
+       font-size: 9px;
+   }
+
+
+   .selo-livro {
+       top: 8px;
+       left: 8px;
+       font-size: 8px;
+   }
+
+
+   .secao-novidades,
+   .secao-sobre,
+   .secao-newsletter,
+   .secao-contato {
+       grid-template-columns: 1fr;
+       gap: 30px;
+   }
+
+
+   .imagem-novidades {
+       min-height: 240px;
+   }
+
+
+   .sobre-imagem img {
+       min-height: 260px;
+   }
+
+
+   .lista-mais-vendidos {
+       gap: 12px;
+   }
+
+
+   .item-mais-vendido {
+       padding: 15px;
+       gap: 13px;
+   }
+
+
+   .item-mais-vendido img {
+       width: 70px;
+       height: 100px;
+   }
+
+
+   .dados-mais-vendido h3 {
+       font-size: 21px;
+   }
+
+
+   .secao-newsletter {
+       gap: 25px;
+   }
+
+
+   .campo-email {
+       align-items: stretch;
+   }
+
+
+   .campo-email input {
+       font-size: 12px;
+   }
+
+
+   .campo-email button {
+       padding-inline: 10px;
+       font-size: 9px;
+   }
+
+
+   .item-faq summary {
+       font-size: 21px;
+   }
+
+
+   .conteudo-carrinho {
+       grid-template-columns: 1fr;
+   }
+
+
+   .resumo-carrinho {
+       padding: 22px;
+   }
+
+
+   .form-contato {
+       padding: 20px;
+   }
+
+
+   .rodape {
+       padding: 55px 18px 22px;
+   }
+
+
+   .rodape-principal {
+       grid-template-columns: repeat(2, minmax(0, 1fr));
+       gap: 35px 20px;
+   }
+
+
+   .rodape-marca {
+       grid-column: 1 / -1;
+   }
+
+
+   .rodape-inferior {
+       align-items: flex-start;
+       flex-direction: column;
+   }
+
+
+   .rodape-inferior nav {
+       gap: 12px 18px;
+   }
+}
+
+
+
+
+/* 23. CELULARES PEQUENOS */
+
+
+@media (max-width: 380px) {
+   .secao {
+       width: calc(100% - 28px);
+   }
+
+
+   .logo-nome {
+       font-size: 24px;
+       letter-spacing: 2px;
+   }
+
+
+   .link-conta {
+       display: none;
+   }
+
+
+   .grade-livros {
+       gap: 12px 8px;
+   }
+
+
+   .informacoes-livro h3 {
+       font-size: 20px;
+   }
+
+
+   .botao-carrinho {
+       padding-inline: 4px;
+       font-size: 8px;
+   }
+
+
+   .rodape-principal {
+       gap: 30px 14px;
+   }
+}
+
+
+
+
+/* 24. ACESSIBILIDADE E MOVIMENTO */
+
+
+@media (prefers-reduced-motion: reduce) {
+   *,
+   *::before,
+   *::after {
+       scroll-behavior: auto !important;
+       animation-duration: 0.01ms !important;
+       animation-iteration-count: 1 !important;
+       transition-duration: 0.01ms !important;
+   }
+}
